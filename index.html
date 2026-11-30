@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Moon · Las fases de la Luna desde donde estás</title>
+</head>
+<body>
+<div id="app"></div>
+
+<div id="panel" class="card">
+  <div class="head"><h1>🌙 La Luna desde donde estás</h1><button class="colBtn" data-col="panel" title="Colapsar / expandir">–</button></div>
+  <div class="body">
+  <div class="sub">Mira la Luna desde tu ubicación y aléjate al espacio para entender por qué cambia de forma.</div>
+
+  <button id="modeBtn" class="primary">🔭 Ver desde mi ubicación en la Tierra</button>
+
+  <div class="sec"><b>Tu ubicación</b>
+    <select id="preset" style="width:100%"></select>
+    <div class="row">
+      <label>Lat <input id="lat" type="number" step="0.01" min="-90" max="90"></label>
+      <label>Lon <input id="lon" type="number" step="0.01" min="-180" max="180"></label>
+    </div>
+    <div class="row"><button id="geoBtn" style="width:100%">📍 Usar mi ubicación real</button></div>
+    <div style="color:var(--mut);font-size:11px">En la vista espacial: doble clic sobre la Tierra para moverte ahí.</div>
+  </div>
+
+  <div class="sec"><b>Fecha y hora (hora local de tu navegador)</b>
+    <input id="dt" type="datetime-local">
+    <div class="row">
+      <button class="tbtn" data-step="-86400" title="-1 día">−1d</button>
+      <button class="tbtn" data-step="-3600" title="-1 hora">−1h</button>
+      <button class="tbtn" id="playBtn" title="Reproducir / pausar">▶</button>
+      <button class="tbtn" data-step="3600" title="+1 hora">+1h</button>
+      <button class="tbtn" data-step="86400" title="+1 día">+1d</button>
+    </div>
+    <div class="row">
+      <select id="speed" style="flex:1">
+        <option value="1">Tiempo real</option>
+        <option value="60">1 min / s</option>
+        <option value="600">10 min / s</option>
+        <option value="3600">1 hora / s</option>
+        <option value="21600" selected>6 horas / s</option>
+        <option value="86400">1 día / s</option>
+      </select>
+      <button id="nowBtn">Ahora</button>
+    </div>
+  </div>
+
+  <div class="sec"><b>Vista</b>
+    <label class="chk"><input type="checkbox" id="follow" checked> Seguir a la Luna (vista desde la Tierra)</label>
+    <label class="chk"><input type="checkbox" id="seeThrough"> Ver a través del suelo</label>
+    <label class="chk"><input type="checkbox" id="didactic" checked> Escala didáctica en el espacio</label>
+    <label class="chk"><input type="checkbox" id="halves" checked> Mostrar mitad iluminada / mitad visible</label>
+    <label class="chk"><input type="checkbox" id="ghosts" checked> Mostrar las 8 fases del mes</label>
+    <div class="row">
+      <button id="lookMoon" style="flex:1">🌙 Mirar Luna</button>
+      <button id="lookSun" style="flex:1">☀️ Mirar Sol</button>
+    </div>
+  </div>
+  </div>
+</div>
+
+<div id="info" class="card">
+  <div class="head"><div id="phaseName"><span class="emo">🌙</span><span>—</span></div><button class="colBtn" data-col="info" title="Colapsar / expandir">–</button></div>
+  <div class="body">
+  <div class="kv" id="kv"></div>
+  <div id="why"></div>
+  </div>
+</div>
+
+<div id="hint"></div>
+<div id="insetCap">🔭 Telescopio: así la ves tú ahora</div>
+<div id="inset"></div>
+<div id="toast" class="card"></div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
