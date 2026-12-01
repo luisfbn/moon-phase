@@ -15,10 +15,19 @@ cualquier lugar de la Tierra y alejarse al espacio para entender **por qué** ti
   npm run preview  # sirve el build
   ```
 
+## GitHub Pages
+
+Versión en línea: **https://luisfbn.github.io/moon-phase/**
+
+El workflow `.github/workflows/deploy-pages.yml` compila con Vite y publica `dist/` en cada push a `main`
+(también se puede lanzar a mano desde la pestaña *Actions*). Configuración única en el repositorio:
+**Settings → Pages → Build and deployment → Source: GitHub Actions**.
+
 ## Estructura
 
 ```
 index.html                 Marcado de los paneles (sin lógica)
+.github/workflows/         Despliegue a GitHub Pages
 vite.config.js             Build a un solo archivo (vite-plugin-singlefile)
 src/
   main.js                  Punto de entrada: conecta todo y corre el ciclo de animación
